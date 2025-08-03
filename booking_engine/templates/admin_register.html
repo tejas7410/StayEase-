@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block main %}
+
+    <form action="{{ url_for('admin_register') }}" method="post">
+        <div class="mb-3">
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto was-validated" required id="admin" name="admin" placeholder="Username" type="text">
+        </div>
+        <div class="mb-3" >
+            <input class="form-control mx-auto w-auto was-validated" required id="password" name="password" placeholder="Password" autocomplete="off" type="password">
+        </div>
+        <div class="mb-3">
+            <input class="form-control mx-auto w-auto was-validated" required id="confirm_password" name="confirm_password" placeholder="Confirm password" type="password">
+        </div>
+        <input type="hidden" name="csrf_token" value = "{{ csrf_token() }}" /> 
+        <button class="btn btn-warning text-dark shadow bg-gradient" type="submit">Register</button>
+    </form>
+
+
+{% endblock %}

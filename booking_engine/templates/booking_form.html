@@ -1,0 +1,144 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Submit form
+{% endblock %}
+
+{% block main %}
+
+<div class="container progress-bar-box p-1 bg-light bg-gradient bg-opacity-50 border w-75 border-3 border-info">
+
+    <div class="position-relative m-5">
+        <div class="progress" style="height: 3px;">
+        <div class="progress-bar bg-info" role="progressbar" aria-label="Progress" style="width: 85%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+        <button type="button" class="fa fa-calendar-alt position-absolute top-0 start-0 translate-middle btn btn-sm btn-dark bg-warning text-dark rounded-pill" style="width: 2rem; height:2rem;"></button>
+        <button type="button" class="bi-search position-absolute top-0 start-50 translate-middle btn btn-sm btn-dark bg-warning text-dark rounded-pill" style="width: 2rem; height:2rem;"></button>
+        <button type="button" class="bi-check position-absolute top-0 start-100 translate-middle btn btn-sm btn-secondary bg-dark rounded-pill" style="width: 2rem; height:2rem;"></button>
+    </div>
+</div>
+
+<form action="{{ url_for('booking_form') }}" method="post" enctype="multipart/form-data">
+<div class="row booking-form-row g-5 gy-5 d-flex flex-row justify-content-center mb-5">
+    <div class="col-md-4 justify-content-center">
+        <div class="card booking-card" id="card-form">
+            <div class="card-body ">
+                <h3 class="text-center">Reservation Summary</h3>
+                <table style="width:100%" id="all_rate_plans" class="">
+                    {% for reservation in reservation_data %}
+                    <tr>
+                      <th>Room type</th>
+                      <td>{{reservation.room_type}}</td>
+                      <input type="hidden" name="room_type" value="{{reservation.room_type}}"/>
+                    </tr>
+                    <tr>
+                      <th>Total rooms</th>
+                      <td>{{reservation.total_rooms}}</td>
+                      <input type="hidden" name="total_rooms" value="{{reservation.total_rooms}}"/>
+                    </tr>
+                    <tr>
+                      <th>Total guests</th>
+                      <td>{{reservation.total_guests}}</td>
+                      <input type="hidden" name="total_guests" value="{{ reservation.total_guests }}"/>
+                    </tr>
+                    <tr>
+                        <th>Adults</th>
+                        <td>{{reservation.total_adults}}</td>
+                        <input type="hidden" name="total_adults" value="{{ reservation.total_adults }}"/>
+                    </tr>
+                    <tr>
+                        <th>Children</th>
+                        <td>{{reservation.total_children}}</td>
+                        <input type="hidden" name="total_children" value="{{ reservation.total_children }}"/>
+                    </tr>
+                    <tr>
+                        <th>Children age</th>
+                        <td>{{reservation.children_age}}</td>
+                        <input type="hidden" name="children_age" value="{{ reservation.children_age }}"/>
+                    </tr>
+                    <tr>
+                        <th>Check-in</th>
+                        <td>{{reservation.from_date.strftime('%d %B')}}</td>
+                        <input type="hidden" name="from_date" value="{{ reservation.from_date.strftime('%d-%m-%Y') }}">
+                    </tr>
+                    <tr>
+                        <th>Check-out</th>
+                        <td>{{reservation.to_date.strftime('%d %B')}}</td>
+                        <input type="hidden" name="to_date" value="{{ reservation.to_date.strftime('%d-%m-%Y') }}">
+                    </tr>
+                    <tr>
+                        <th>Total days</th>
+                        <td>{{reservation.total_days}}</td>
+                        <input type="hidden"  name="total_days" value="{{ reservation.total_days}}">
+                    </tr>
+                    <tr>
+                        <th>Room price DAY</th>
+                        <td>${{reservation.room_price_per_day}}</td>
+                        <input type="hidden"  name="room_price_per_day" value="{{ reservation.room_price_per_day }}">
+                    </tr>
+                    <tr>
+                        <th>All rooms DAY</th>
+                        <td>${{reservation.all_rooms_price_per_day}}</td>
+                        <input type="hidden" name="all_rooms_price_per_day" value="{{ reservation.all_rooms_price_per_day }}">
+                    </tr>
+                    <tr>
+                        <th>TOTAL PRICE</th>
+                        <td>${{reservation.total_price}}</td>
+                        <input type="hidden" name="total_price" value="{{ reservation.total_price }}">
+                    </tr>
+                    {% endfor %}  
+                  </table>
+            </div>
+          </div> 
+    </div>
+
+    <div class="col-md-4">
+        <div class="form-body">
+            <div class="row">
+                <div class="form-holder">
+                    <div class="form-content">
+                        <div class="form-items">
+                            <h3 class="text-center">Guest Reservation Details</h3>              
+                            <form class="requires-validation" novalidate>
+    
+                                <div class="col-md-12">
+                                   <input class="form-control" type="text" name="first_name" placeholder="First name" required>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <input class="form-control" type="text" name="last_name" placeholder="Last name" required>
+                                 </div>
+    
+                                <div class="col-md-12">
+                                    <input class="form-control" type="email" name="email" placeholder="E-mail" required>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <input class="form-control" type="text" name="phone" placeholder="Phone" required>
+                                 </div>
+    
+    
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="" id="invalidCheck" required>
+                                    <label class="form-check-label">I confirm that all data is correct</label>
+                                </div>
+                      
+    
+                                <div class="form-button mt-5 d-flex flex-row justify-content-center">
+                                    <input type="hidden" name="csrf_token" value = "{{ csrf_token() }}" /> 
+                                    <button id="submit" type="submit" class="btn btn-warning">Book Now</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+    </div>
+
+</div>
+</form>
+{% endblock %}
+
+
